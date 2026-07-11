@@ -756,6 +756,7 @@ static void create_bios_processor_values( HKEY system_key, const char *buf, UINT
                 set_reg_value( hkey, L"Identifier", id );
                 if (vendorid) set_reg_value( hkey, L"VendorIdentifier", vendorid );
                 if (version) set_reg_value( hkey, L"ProcessorNameString", version );
+                set_reg_value( hkey, L"Update Revision", 1 );
                 RegSetValueExW( hkey, L"~MHz", 0, REG_DWORD, (BYTE *)&tsc_freq_mhz, sizeof(DWORD) );
 #ifdef __aarch64__
                 create_id_reg_keys_arm64( hkey, core, buf, len );
